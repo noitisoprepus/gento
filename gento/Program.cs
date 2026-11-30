@@ -1,21 +1,22 @@
-﻿using gento;
+using gento;
 using Spectre.Console;
 
 public class Program
 {
-    public static async Task Main(string[] args)
+    public static async Task<int> Main(string[] args)
     {
         AnsiConsole.MarkupLine("[bold gold1]gento[/] - A minimal AI agent for Ollama models");
 
-        // If setup is not complete, run setup
+        var settingsPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "gento", "settings.json");
+        OllamaApiClientOptions options = SettingsSetup.LoadSettings(settingsPath);
 
-        var userName = AnsiConsole.Ask<string>("What should I call you?");
-
-        // Ask user what they want to do (prompt)
-        AnsiConsole.MarkupLine($"Welcome, {userName}! What would you like to do today?");
+        AnsiConsole.MarkupLine("Welcome! What would you like to do today?");
         var userPrompt = AnsiConsole.Ask<string>("");
 
-        var agent = new Agent();
+        var agent = new Agent(options);
         await agent.ProcessPromptAsync(userPrompt);
+        return 0;
     }
 }
