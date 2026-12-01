@@ -22,6 +22,7 @@
 
     <ItemGroup>
         <Using Include="Xunit"/>
+        <ProjectReference Include="../gento/gento.csproj" />
     </ItemGroup>
 
 </Project>
